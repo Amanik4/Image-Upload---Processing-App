@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="hero-section">
+            <h1>Process Image</h1>
+            <p>Apply various transformations to your uploaded image</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Original Image</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="{{ url_for('uploaded_file', filename=filename) }}" class="img-fluid image-preview" alt="Original Image">
+                        <p class="text-muted mt-2">File: {{ filename }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="processing-options">
+                    <!-- Resize Form -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-expand-arrows-alt me-2"></i>Resize Image
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="GET" action="{{ url_for('resize_image', filename=filename) }}">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="width" class="form-label">Width (px)</label>
+                                        <input type="number" class="form-control" id="width" name="width" value="100" min="1" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="height" class="form-label">Height (px)</label>
+                                        <input type="number" class="form-control" id="height" name="height" value="100" min="1" required>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-crop-alt me-2"></i>Resize & Download
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Filter Options -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-magic me-2"></i>Apply Filter
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="{{ url_for('filter_image', filename=filename, type='blur') }}" class="btn btn-info">
+                                    <i class="fas fa-blur me-2"></i>Blur
+                                </a>
+                                <a href="{{ url_for('filter_image', filename=filename, type='sharpen') }}" class="btn btn-info">
+                                    <i class="fas fa-sun me-2"></i>Sharpen
+                                </a>
+                                <a href="{{ url_for('filter_image', filename=filename, type='edge_enhance') }}" class="btn btn-info">
+                                    <i class="fas fa-wave-square me-2"></i>Edge Enhance
+                                </a>
+                                <a href="{{ url_for('filter_image', filename=filename, type='emboss') }}" class="btn btn-info">
+                                    <i class="fas fa-mountain me-2"></i>Emboss
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Convert Options -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-exchange-alt me-2"></i>Convert Format
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="{{ url_for('convert_image', filename=filename, format='JPEG') }}" class="btn btn-warning">
+                                    <i class="fas fa-file-image me-2"></i>Convert to JPEG
+                                </a>
+                                <a href="{{ url_for('convert_image', filename=filename, format='PNG') }}" class="btn btn-warning">
+                                    <i class="fas fa-file-image me-2"></i>Convert to PNG
+                                </a>
+                                <a href="{{ url_for('convert_image', filename=filename, format='GIF') }}" class="btn btn-warning">
+                                    <i class="fas fa-file-image me-2"></i>Convert to GIF
+                                </a>
+                                <a href="{{ url_for('convert_image', filename=filename, format='BMP') }}" class="btn btn-warning">
+                                    <i class="fas fa-file-image me-2"></i>Convert to BMP
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mt-3">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            <i class="fas fa-plus-circle me-2"></i>Upload Another Image
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

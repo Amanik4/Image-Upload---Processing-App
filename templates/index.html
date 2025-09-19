@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="hero-section">
+            <h1>Image Upload & Processing</h1>
+            <p>Upload your images to resize, apply filters, or convert formats with our powerful online tool</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h3 class="text-center mb-4">Upload Your Image</h3>
+                <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="file" class="form-label">Choose an image file</label>
+                        <input class="form-control form-control-lg" type="file" id="file" name="file" accept="image/*" required>
+                        <div class="form-text">Supported formats: PNG, JPG, JPEG, GIF, BMP, TIFF</div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-cloud-upload-alt me-2"></i>Upload Image
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="feature-list mt-4">
+            <h3 class="text-center mb-4">Features</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="text-center p-3">
+                        <i class="fas fa-expand-arrows-alt fa-2x text-primary mb-3"></i>
+                        <h5>Resize Images</h5>
+                        <p>Resize your images to any dimension while maintaining quality</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-3">
+                        <i class="fas fa-magic fa-2x text-info mb-3"></i>
+                        <h5>Apply Filters</h5>
+                        <p>Enhance your images with blur, sharpen, and other effects</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-3">
+                        <i class="fas fa-exchange-alt fa-2x text-warning mb-3"></i>
+                        <h5>Convert Formats</h5>
+                        <p>Convert between popular image formats seamlessly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
